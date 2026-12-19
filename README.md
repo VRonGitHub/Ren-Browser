@@ -18,6 +18,7 @@ workspaces and a calm, rounded look.
 <a href="#architecture">🏗️ Architecture</a> •
 <a href="#faq">❓ FAQ</a>
 
+![Status](https://img.shields.io/badge/status-not%20usable%20yet%20%C2%B7%20paused-d73a49)
 [![Release](https://img.shields.io/github/v/release/VRonGitHub/Ren-Browser?label=release&color=f74c00&include_prereleases)](https://github.com/VRonGitHub/Ren-Browser/releases)
 [![Downloads](https://img.shields.io/github/downloads/VRonGitHub/Ren-Browser/total?color=3ba55c)](https://github.com/VRonGitHub/Ren-Browser/releases)
 ![Rust](https://img.shields.io/badge/rust-2024%20edition-dea584?logo=rust)
@@ -30,15 +31,20 @@ workspaces and a calm, rounded look.
 
 </div>
 
-> [!WARNING]
-> Ren is an early alpha. Servo, the engine underneath, is still young: most sites work, but
-> some look incomplete or break, and a few features you'd expect from a browser are missing
-> (see [FAQ](#faq)). Ren isn't affiliated with Zen Browser, Mozilla or the Servo project.
+> [!CAUTION]
+> **Ren is not usable as a browser right now, and development is paused.** Servo, the engine
+> underneath, can't play video (so YouTube doesn't work), many large sites don't load properly,
+> and pages are slow. Ren will be updated at a later date.
+>
+> The 0.1.0 preview stays on the Releases page for anyone curious, but it isn't ready for
+> everyday use. Ren isn't affiliated with Zen Browser, Mozilla or the Servo project.
 
 <a id="downloads"></a>
 ## 📦 Downloads
 
 Everything is on the [Releases](https://github.com/VRonGitHub/Ren-Browser/releases) page.
+The preview there is for trying Ren out only: it isn't usable as an everyday browser yet (see
+the note above).
 
 ### 🪟 Windows
 
