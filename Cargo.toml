@@ -7,7 +7,7 @@ description = "A lightweight, Rust-native browser on the Servo engine, inspired 
 publish = false
 
 [workspace]
-members = [".", "crates/ren-ext-core", "crates/ren-ext-bridge", "crates/ren-ext-host"]
+members = [".", "crates/ren-ext-core", "crates/ren-ext-bridge", "crates/ren-ext-host", "crates/ren-setup"]
 resolver = "3"
 
 [dependencies]
@@ -43,6 +43,10 @@ rfd = { version = "0.18", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_ProcessStatus", "Win32_System_Threading", "Win32_System_SystemInformation"] }
+
+[build-dependencies]
+# Windows resources for ren.exe: its icon and the details in Properties / Task Manager.
+embed-resource = "3"
 
 [profile.dev]
 debug = "line-tables-only"

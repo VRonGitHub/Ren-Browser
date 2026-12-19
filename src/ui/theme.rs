@@ -190,13 +190,13 @@ pub fn apply_style(ctx: &egui::Context, palette: &Palette) {
     });
 }
 
-/// Ren's window icon, drawn in code (a rounded square with a soft "R"-like gradient mark),
-/// so no image file is needed.
+/// Ren's window icon, drawn in code (the same mark as `assets/ren.svg`: a white ring on a rounded
+/// square with an orange gradient), so no image file is needed.
 pub fn window_icon() -> Option<winit::window::Icon> {
     const SIZE: u32 = 64;
     let mut rgba = Vec::with_capacity((SIZE * SIZE * 4) as usize);
-    let top = hsl(258.0, 0.62, 0.62);
-    let bottom = hsl(300.0, 0.55, 0.52);
+    let top = Color32::from_rgb(0xff, 0x8a, 0x3d);
+    let bottom = Color32::from_rgb(0xf7, 0x4c, 0x00);
     let radius = 14.0f32;
     for y in 0..SIZE {
         for x in 0..SIZE {
