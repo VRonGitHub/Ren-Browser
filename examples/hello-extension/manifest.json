@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Hello Ren",
+  "version": "1.0.0",
+  "description": "A small extension that exercises Ren's WebExtension support: content scripts, messaging, storage, the toolbar badge and popup, context menus and declarativeNetRequest.",
+  "icons": { "48": "icon.png" },
+  "action": { "default_title": "Hello Ren", "default_popup": "popup.html", "default_icon": { "32": "icon.png" } },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "tabs", "contextMenus", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle" }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "trackers", "enabled": true, "path": "rules.json" }]
+  }
+}

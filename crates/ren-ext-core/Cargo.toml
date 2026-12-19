@@ -1,0 +1,17 @@
+[package]
+name = "ren-ext-core"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+description = "Ren browser: WebExtension manifest parsing, match patterns, declarativeNetRequest engine, installation and i18n. Pure Rust, no Servo dependency."
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2.5"
+regex = "1"
+log = "0.4"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+base64 = "0.22"

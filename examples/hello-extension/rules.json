@@ -1,0 +1,8 @@
+[
+  { "id": 1, "priority": 1, "action": { "type": "block" },
+    "condition": { "urlFilter": "||improving.duckduckgo.com^", "resourceTypes": ["image", "xmlhttprequest", "ping", "other", "script"] } },
+  { "id": 2, "priority": 1, "action": { "type": "block" },
+    "condition": { "urlFilter": "||google-analytics.com^" } },
+  { "id": 3, "priority": 1, "action": { "type": "block" },
+    "condition": { "urlFilter": "||doubleclick.net^" } }
+]

@@ -1,0 +1,61 @@
+[package]
+name = "ren"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+description = "A lightweight, Rust-native browser on the Servo engine, inspired by Zen Browser"
+publish = false
+
+[workspace]
+members = [".", "crates/ren-ext-core", "crates/ren-ext-bridge", "crates/ren-ext-host"]
+resolver = "3"
+
+[dependencies]
+ren-ext-core = { path = "crates/ren-ext-core" }
+ren-ext-bridge = { path = "crates/ren-ext-bridge" }
+ren-ext-host = { path = "crates/ren-ext-host" }
+# Servo with only what we need. Left out on purpose (RAM + less C/C++):
+# devtools, multiprocess, WebGL/WebGPU/WebXR, GStreamer media, bluetooth.
+servo = { version = "=0.9.0", default-features = false, features = ["aws-lc-rs", "bundled", "clipboard", "js_jit", "harfrust"] }
+# Debug builds name its callback type for the test script's memory report.
+servo-base = "=0.9.0"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "logging"] }
+winit = "0.30.13"
+egui = "0.38.1"
+egui-winit = { version = "0.38.1", default-features = false, features = ["clipboard"] }
+egui_glow = { version = "0.38.1", features = ["winit"] }
+glow = "0.17"
+euclid = "0.22"
+url = "2.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+env_logger = "0.11"
+# Same versions Servo already builds, so these add no extra compile work.
+content-security-policy = "0.9"
+http = "1"
+headers = "0.4"
+mime_guess = "2"
+image = { version = "0.25", default-features = false, features = ["png", "ico", "jpeg", "webp"] }
+getrandom = "0.3"
+percent-encoding = "2"
+rfd = { version = "0.18", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_ProcessStatus", "Win32_System_Threading", "Win32_System_SystemInformation"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Dependencies (Servo, SpiderMonkey bindings, egui) are built optimised even in
+# dev builds: an unoptimised Servo is unusably slow and enormous on disk.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+debug = false
+strip = true
+panic = "unwind"

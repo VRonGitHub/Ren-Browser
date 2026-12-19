@@ -1,0 +1,7 @@
+#hello-ren-badge {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+  padding: 8px 14px; border-radius: 10px;
+  background: #7c5cff; color: white; font: 13px/1.4 system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+#hello-ren-badge.error { background: #d33; }

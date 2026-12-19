@@ -1,0 +1,16 @@
+[package]
+name = "ren-ext-host"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+description = "Ren browser: the browser side of the WebExtension API (dispatch, storage, messaging, alarms, menus, action state, background lifecycle). No Servo dependency."
+publish = false
+
+[dependencies]
+ren-ext-core = { path = "../ren-ext-core" }
+ren-ext-bridge = { path = "../ren-ext-bridge" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2.5"
+log = "0.4"
+getrandom = "0.3"
